@@ -17,7 +17,7 @@ automated-testing/
 ├── references/
 │   ├── playwright-patterns.md            # Playwright 模式与契约校验
 │   ├── project-outputs.md                # 输出物目录、xlsx 列结构与报告模板
-│   └── backend-and-vue-testing.md        # Vue3 与 Java 分层补测建议
+│   └── stack-testing-matrix.md         # 各技术栈分层工具映射与专属坑位
 └── evals/evals.json                      # 评测提示词
 ```
 
