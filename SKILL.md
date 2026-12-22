@@ -5,12 +5,12 @@ displayName: 自动化测试
 version: 1.0.0
 license: MIT
 homepage: https://github.com/WikkyGao/automated-testing
-description: 通用自动化分层测试技能（Playwright E2E + 接口契约 + 多技术栈分层建议），落地时严格遵循所在项目的测试输出物与归档规范。凡是涉及测试方案、测试用例、Playwright UI/接口自动化、假定 OpenAPI 契约校验、环境核查、测试报告、证据归档、人工测试问题反馈表或测试输出物目录归档，务必使用本技能——即使任务只说「补用例」「跑一下预检」「整理测试报告」「写个 spec」「登记问题」，也先读本技能再动手，避免与项目输出物规范、脱敏规则、写操作安全门禁冲突。
+description: 通用自动化分层测试技能（Playwright E2E + 接口契约 + Vue3/Java 分层建议），落地时严格遵循所在项目的测试输出物与归档规范。凡是涉及测试方案、测试用例、Playwright UI/接口自动化、假定 OpenAPI 契约校验、环境核查、测试报告、证据归档、人工测试问题反馈表或测试输出物目录归档，务必使用本技能——即使任务只说「补用例」「跑一下预检」「整理测试报告」「写个 spec」「登记问题」，也先读本技能再动手，避免与项目输出物规范、脱敏规则、写操作安全门禁冲突。
 ---
 
 # 自动化测试技能（Playwright + 分层测试 + 项目输出物规范）
 
-本技能以 `currents-dev/playwright-best-practices` 为方法论底座，融合分层测试，落地时遵循所在项目的测试输出物与归档规范。先识别目标项目技术栈，再按下表映射各层测试工具；E2E 与接口契约默认以 Playwright Test（Node ESM）为主战场，项目已有其他 E2E 栈时沿用项目约定。暂不考虑小程序自动化测试。
+本技能以 `currents-dev/playwright-best-practices` 为方法论底座，融合分层测试，落地时遵循所在项目的测试输出物与归档规范：前端 Vue3 + Vite、后端 Java/Spring Boot、E2E 与接口契约以 Playwright Test（Node ESM）为主战场。暂不考虑小程序自动化测试。
 
 ## 0. 开工前必读（顺序不可颠倒）
 
@@ -24,16 +24,16 @@ description: 通用自动化分层测试技能（Playwright E2E + 接口契约 +
 6. 现行测试方案与基线（含专项章节）
 7. 现有自动化工程说明（工程约定）
 
-材料缺失或与代码现状不一致时，先向用户确认，不得凭空假设；确认不可得（如无项目材料的独立任务）时，明确列出假设，依赖真实环境的结论记为「阻塞」，不判通过也不判功能失败。发现代码先行变更与 PRD/用例不一致，按项目 `AGENTS.md` 的需求变更联动约定立即通知用户。
+材料缺失或与代码现状不一致时，先向用户确认，不得凭空假设；发现代码先行变更与 PRD/用例不一致，按项目 `AGENTS.md` 的需求变更联动约定立即通知用户。
 
 ## 1. 分层测试策略
 
-| 层级 | 识别依据 | 工具映射（按项目栈选择，未建立时给建议） |
+| 层级 | 技术选型 | 落地口径 |
 |---|---|---|
-| 前端单元/组件 | 框架入口与依赖清单 | React → Vitest/Jest + Testing Library；Vue3 → Vitest + Vue Test Utils；Angular → Jasmine/Karma；黑盒原则与各栈坑位见 `references/stack-testing-matrix.md` |
-| 后端服务/接口实现 | 构建文件与依赖清单 | Java/Spring Boot → JUnit5 + MockMvc + Testcontainers；Node/Nest/Express → Vitest/Jest + Supertest；Python/Django/FastAPI → pytest + pytest-django / httpx；Go → `testing` + testcontainers-go；与前端 E2E 分开管理 |
-| UI E2E（主战场） | 现有 E2E 工程 | 默认 Playwright Test + Node ESM + Chrome；项目已有其他 E2E 栈时沿用其约定 |
-| 接口与契约 | 接口文档形态 | Playwright API/request（或项目 HTTP 客户端）+ Swagger Parser + Ajv（JSON Schema 2020-12）；针对假定 OpenAPI 校验，正式文档接入后必须校准 |
+| 前端单元/组件 | Vitest + Vue Test Utils（建议） | 按项目现状建立；Vue3 黑盒测试、Pinia/Teleport/异步 setup 见 `references/backend-and-vue-testing.md` |
+| 后端服务/接口实现 | JUnit5 + MockMvc + Testcontainers（建议） | 按项目现状建立；Java/Spring Boot 层与前端 E2E 分开管理 |
+| UI E2E（主战场） | Playwright Test + Node ESM + Chrome | 按项目约定组织 UI 用例 |
+| 接口与契约 | Playwright API/request + Swagger Parser + Ajv（JSON Schema 2020-12） | 针对假定 OpenAPI 校验；正式文档接入后必须校准 |
 
 测试金字塔：优先用低层测试覆盖逻辑与契约，E2E 只验证关键用户链路与跨端一致性；不要把所有校验都堆到 UI 层。
 
@@ -86,4 +86,4 @@ description: 通用自动化分层测试技能（Playwright E2E + 接口契约 +
 
 - `references/playwright-patterns.md`：Playwright 用例模式、选择器/等待、POM vs fixtures、接口契约校验、flaky 与 CI
 - `references/project-outputs.md`：项目输出物目录树、xlsx 列结构、报告与问题反馈表约定
-- `references/stack-testing-matrix.md`：各技术栈的分层测试工具映射与专属坑位
+- `references/backend-and-vue-testing.md`：Vue3/Vite 与 Java/Spring Boot 分层测试建议
