@@ -5,12 +5,12 @@ displayName: 自动化测试
 version: 1.0.0
 license: MIT
 homepage: https://github.com/WikkyGao/automated-testing
-description: 通用自动化分层测试技能（Playwright E2E + 接口契约 + Vue3/Java 分层建议），落地时严格遵循所在项目的测试输出物与归档规范。凡是涉及测试方案、测试用例、Playwright UI/接口自动化、假定 OpenAPI 契约校验、环境核查、测试报告、证据归档、人工测试问题反馈表或测试输出物目录归档，务必使用本技能——即使任务只说「补用例」「跑一下预检」「整理测试报告」「写个 spec」「登记问题」，也先读本技能再动手，避免与项目输出物规范、脱敏规则、写操作安全门禁冲突。
+description: 通用自动化分层测试技能（Playwright E2E + 接口契约 + 多技术栈分层建议），落地时严格遵循所在项目的测试输出物与归档规范。凡是涉及测试方案、测试用例、Playwright UI/接口自动化、假定 OpenAPI 契约校验、环境核查、测试报告、证据归档、人工测试问题反馈表或测试输出物目录归档，务必使用本技能——即使任务只说「补用例」「跑一下预检」「整理测试报告」「写个 spec」「登记问题」，也先读本技能再动手，避免与项目输出物规范、脱敏规则、写操作安全门禁冲突。
 ---
 
 # 自动化测试技能（Playwright + 分层测试 + 项目输出物规范）
 
-本技能以 `currents-dev/playwright-best-practices` 为方法论底座，融合分层测试，落地时遵循所在项目的测试输出物与归档规范：前端 Vue3 + Vite、后端 Java/Spring Boot、E2E 与接口契约以 Playwright Test（Node ESM）为主战场。暂不考虑小程序自动化测试。
+本技能以 `currents-dev/playwright-best-practices` 为方法论底座，融合分层测试，落地时遵循所在项目的测试输出物与归档规范。先识别项目技术栈再按下表映射各层工具；E2E 与接口契约默认 Playwright Test（Node ESM），项目已有其他 E2E 栈时沿用其约定。暂不考虑小程序自动化测试。
 
 ## 0. 开工前必读（顺序不可颠倒）
 
@@ -28,24 +28,24 @@ description: 通用自动化分层测试技能（Playwright E2E + 接口契约 +
 
 ## 1. 分层测试策略
 
-| 层级 | 技术选型 | 落地口径 |
+| 层级 | 技术选型（按项目栈映射） | 落地口径 |
 |---|---|---|
-| 前端单元/组件 | Vitest + Vue Test Utils（建议） | 按项目现状建立；Vue3 黑盒测试、Pinia/Teleport/异步 setup 见 `references/backend-and-vue-testing.md` |
-| 后端服务/接口实现 | JUnit5 + MockMvc + Testcontainers（建议） | 按项目现状建立；Java/Spring Boot 层与前端 E2E 分开管理 |
+| 前端单元/组件 | React → Vitest/Jest + RTL；Vue3 → Vitest + Vue Test Utils；Angular → Jasmine/Karma | 按项目栈选择，黑盒测对外表现；坑位见 `references/stack-testing-matrix.md` |
+| 后端服务/接口实现 | Java → JUnit5 + MockMvc + Testcontainers；Node → Vitest/Jest + Supertest；Python → pytest + pytest-django/httpx；Go → `testing` + testcontainers-go | 按项目栈选择，与前端 E2E 分开管理 |
 | UI E2E（主战场） | Playwright Test + Node ESM + Chrome | 按项目约定组织 UI 用例 |
-| 接口与契约 | Playwright API/request + Swagger Parser + Ajv（JSON Schema 2020-12） | 针对假定 OpenAPI 校验；正式文档接入后必须校准 |
+| 接口与契约 | Playwright API/request + Swagger Parser + Ajv（JSON Schema 2020-12） | 针对假定 OpenAPI 校验，正式文档接入后校准 |
 
-测试金字塔：优先用低层测试覆盖逻辑与契约，E2E 只验证关键用户链路与跨端一致性；不要把所有校验都堆到 UI 层。
+测试金字塔：优先低层覆盖逻辑与契约，E2E 只验证关键链路与跨端一致性；不把所有校验堆到 UI 层。
 
 ## 2. Playwright 工程规范（源自 playwright-best-practices）
 
 详细模式见 `references/playwright-patterns.md`，核心约定：
 
-- **目录**：`{自动化脚本目录}/{模块或需求}/`，与运维脚本目录严格分离；运行产物写对应的运行态目录并加入 `.gitignore`，**运行中会话的产物/socket/上传脚本不得移动、修改或清理**。
+- **目录**：`{自动化脚本目录}/{模块或需求}/`，与运维脚本分离；运行产物写运行态目录并加入 `.gitignore`，**运行中会话的产物/socket/上传脚本不得移动、修改或清理**。
 - **结构**：环境预检 → 授权/主流程 → 权限边界 → 回归兼容 → 接口与契约测试；`helpers/` 放登录、页面动作、API 封装、契约校验。
-- **稳定性**：POM 或 fixtures 二选一并保持一致；用用户可见语义与稳定属性定位，避免脆弱的框架类名与裸写定位器；优先 web-first 断言与显式等待，不用硬编码 `waitForTimeout`；每个用例独立、自造数据自清理，禁用 `test.only`。
+- **稳定性**：POM 或 fixtures 二选一；用用户可见语义与稳定属性定位，避免脆弱框架类名；优先 web-first 断言与显式等待，不用 `waitForTimeout`；用例独立、自造自清，禁用 `test.only`。
 - **串行与隔离**：沿用 `workers=1`、`fullyParallel=false`、`retries=0`、`trace: 'retain-on-failure'`、`screenshot: 'only-on-failure'`；写操作用例按文件名顺序执行（如授权前置用例）；不要为提速改成并行而破坏数据依赖。
-- **写操作门禁（强约束）**：默认 `ALLOW_MUTATION=0` 只读；仅在**授权沙箱 + 专用测试文件夹/账号**下才允许 `ALLOW_MUTATION=1`；执行前确认目标 origin 与数据边界，不得指向生产数据；测试结束通过接口/UI 清理创建的测试对象并恢复授权。
+- **写操作门禁（强约束）**：默认 `ALLOW_MUTATION=0` 只读；仅**授权沙箱 + 专用测试文件夹/账号**下允许 `ALLOW_MUTATION=1`；执行前确认 origin 与数据边界，不得指向生产数据；结束通过接口/UI 清理测试对象并恢复授权。
 - **脱敏与安全**：账号密码只来自 `.env`（已 gitignore），`TEST_ENV_FILE` 可指定临时环境；Bearer Token 只在内存中捕获使用，不打印 token/STS 凭证，不写入报告、日志或证据；截图与日志先裁剪脱敏再入库。
 
 ## 3. 工作流（从需求到归档）
@@ -59,13 +59,13 @@ description: 通用自动化分层测试技能（Playwright E2E + 接口契约 +
 
 ## 4. 输出物规范（以所在项目测试输出物为准）
 
-完整目录结构、命名、xlsx 列结构与报告模板见 `references/project-outputs.md`；速查：
+目录结构、命名、xlsx 列结构与报告模板见 `references/project-outputs.md`；速查：
 
 | 输出物 | 归档位置 | 命名与要求 |
 |---|---|---|
 | 跨模块测试方案/补充方案 | `{测试输出物根目录}` | `{主题}-测试方案-v{版本}-{日期}.md`，历史版本不覆盖 |
 | 模块专属测试报告、自动化脚本压缩包 | `{测试输出物根目录}/{功能模块}/` | 如 `{功能模块}/{需求点}-测试报告-v{版本}-{日期}.md`；md/docx 可并存 |
-| 正式测试用例（xlsx） | `{测试用例目录}/{功能模块}/` | `{模块}-{需求点}-测试用例-v{版本}-{日期}.xlsx`，含说明/总览/UI用例/接口用例/覆盖矩阵/版本记录；保留历史版本 |
+| 正式测试用例（xlsx） | `{测试用例目录}/{功能模块}/` | `{模块}-{需求点}-测试用例-v{版本}-{日期}.xlsx`，含说明/总览/UI用例/接口用例/覆盖矩阵/版本记录 |
 | 历史 md/docx 用例 | 同模块用例文件夹 | 保留历史，不删除 |
 | 跨模块汇总工作簿 | `{测试输出物根目录}` | 如 `{主题}-测试用例与执行结果-{日期}.xlsx`（用例、执行统计、环境核查、PRD 测试点、阻塞与风险、证据索引） |
 | 证据截图与说明 | `{证据目录}/{日期}/` | `{序号}-模块-页面或场景.png`，先裁剪脱敏；`证据说明.md` 索引 |
@@ -77,13 +77,13 @@ description: 通用自动化分层测试技能（Playwright E2E + 接口契约 +
 
 ## 5. 报告口径
 
-- 结论区分「通过 / 失败 / 阻塞 / 未执行」，四项计数与总数一致；阻塞与跳过不得计入通过。
-- 环境核查逐项列编号（ENV-xx）、结果、证据；阻塞项单列（BLK-xxx）并给建议。
-- 风险与待确认沿用 RISK-xxx 编号，标注影响和应对建议；接口假定契约风险必须写明「正式 Swagger/Apifox 接入后校准」。
+- 结论区分「通过 / 失败 / 阻塞 / 未执行」，阻塞与未执行计入总数、不计入通过；阻塞不判功能失败。
+- 环境核查列编号（ENV-xx）、结果、证据；阻塞项单列（BLK-xxx）并给建议。
+- 风险沿用 RISK-xxx，标注影响与建议；假定契约风险须写明「正式 Swagger/Apifox 接入后校准」。
 - 编写报告与方案时遵守项目 `AGENTS.md` 的脱敏约定：人名→角色代称，账号/手机号/UID→占位符，品牌/公司名→泛称，不写会议 token/分享链接中的身份标识。
 
 ## 6. 参考文件按需加载
 
 - `references/playwright-patterns.md`：Playwright 用例模式、选择器/等待、POM vs fixtures、接口契约校验、flaky 与 CI
 - `references/project-outputs.md`：项目输出物目录树、xlsx 列结构、报告与问题反馈表约定
-- `references/backend-and-vue-testing.md`：Vue3/Vite 与 Java/Spring Boot 分层测试建议
+- `references/stack-testing-matrix.md`：各技术栈工具映射与专属坑位
