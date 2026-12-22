@@ -2,7 +2,7 @@
 name: automated-testing
 slug: automated-testing
 displayName: 自动化测试
-version: 1.1.0
+version: 1.1.1
 license: MIT
 homepage: https://github.com/WikkyGao/automated-testing
 description: 通用自动化分层测试技能（Playwright E2E + 接口契约 + 多技术栈分层建议），落地时严格遵循所在项目的测试输出物与归档规范。凡是涉及测试方案、测试用例、Playwright UI/接口自动化、假定 OpenAPI 契约校验、环境核查、测试报告、证据归档、人工测试问题反馈表或测试输出物目录归档，务必使用本技能——即使任务只说「补用例」「跑一下预检」「整理测试报告」「写个 spec」「登记问题」，也先读本技能再动手，避免与项目输出物规范、脱敏规则、写操作安全门禁冲突。
