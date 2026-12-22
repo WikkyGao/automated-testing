@@ -1,0 +1,50 @@
+[
+  {
+    "id": "dev-1",
+    "split": "dev",
+    "source": "user",
+    "prompt": "一个 Python Django + DRF 后端、React 前端的项目要补自动化测试，请按本技能给出前端、后端、E2E、接口契约的分层建议与落地清单，并说明输出物归档口径。",
+    "checks": [
+      "后端建议明确给出 pytest / pytest-django / DRF APITestCase 或 httpx 等 Python 生态工具，而非把 JUnit5/MockMvc 当作该项目选型",
+      "前端建议给出 Vitest/Jest + Testing Library 等通用 React/Vue 可选方案，而非限定 Vue Test Utils",
+      "输出里未把 Java/Spring Boot/JUnit5/MockMvc 作为该项目的推荐技术栈",
+      "给出测试金字塔或分层互补口径，以及测试输出物目录与脱敏归档约定"
+    ]
+  },
+  {
+    "id": "dev-2",
+    "split": "dev",
+    "source": "user",
+    "prompt": "为 Node.js/NestJS 后端补一条 Playwright 接口契约用例，校验未授权角色调用受保护接口被拒绝，并按项目规范归档输出物。",
+    "checks": [
+      "后端服务层或契约断言建议中使用 Node 生态测试工具（Vitest/Jest + Supertest），而非 JUnit5/MockMvc",
+      "保留鉴权与拒绝判定做法（兼容 HTTP 4xx/5xx 与 HTTP 200 + 业务 code 非 0），Bearer Token 仅内存不落盘",
+      "保留默认只读 ALLOW_MUTATION=0 与授权沙箱门禁，以及写操作后清理和恢复",
+      "输出物归档到模块化用例 xlsx 并保留历史版本，证据先裁剪脱敏，不改动运行态产物"
+    ]
+  },
+  {
+    "id": "holdout-1",
+    "split": "holdout",
+    "source": "user",
+    "prompt": "现有 Playwright UI 用例偶发失败（flaky），帮我按项目规范定位并加固，同时说明前端组件层与后端服务层该如何分工补测（项目栈为 Vue3 + FastAPI）。",
+    "checks": [
+      "给出 trace 回放与重复运行定位根因，优先修稳定选择器、web-first 断言与显式等待，而非盲目加重试",
+      "后端服务层建议指向 pytest / httpx 等 Python 生态工具，而非 JUnit5/MockMvc",
+      "前端组件层可给出 Vue3 专属坑位（Pinia、Teleport、异步 setup），但不把 Vue3 当作唯一前端栈",
+      "保留 workers=1、自造数据自清理、ALLOW_MUTATION 门禁与风险/报告回填口径"
+    ]
+  },
+  {
+    "id": "holdout-2",
+    "split": "holdout",
+    "source": "doc",
+    "prompt": "一个 Java Spring Boot + Vue3 项目要补后端服务层与前端组件层测试，请给出具体工具选型、契约校准顺序和输出物归档规范。",
+    "checks": [
+      "后端给出 JUnit5 + MockMvc + Testcontainers 的选型与用途",
+      "前端给出 Vitest + Vue Test Utils 及 Pinia/Teleport/异步 setup 等 Vue3 坑位",
+      "给出契约校准顺序：假定 OpenAPI 契约文件 → 后端 MockMvc 契约断言 → Playwright 接口用例与 Ajv Schema",
+      "给出测试输出物目录、xlsx 用例结构或报告/证据脱敏归档约定"
+    ]
+  }
+]

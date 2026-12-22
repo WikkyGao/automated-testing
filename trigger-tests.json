@@ -1,0 +1,12 @@
+[
+  {"query": "帮我补几条 Playwright 接口契约用例，校验未授权访问被拒绝", "should_trigger": true},
+  {"query": "测试报告怎么归档、证据截图怎么脱敏", "should_trigger": true},
+  {"query": "这个 Django 项目要补自动化测试方案，前后端怎么分层", "should_trigger": true},
+  {"query": "Node 服务端的接口越权校验该怎么写自动化用例", "should_trigger": true},
+  {"query": "跑一下环境预检，看看能不能开始写用例", "should_trigger": true},
+  {"query": "按 PRD 生成 Django + DRF 的模型、序列化器和 APIView 代码", "should_trigger": false},
+  {"query": "把多份需求文档去重整合为标准 PRD", "should_trigger": false},
+  {"query": "从 Axure 导出的 HTML 反向生成功能清单与数据字典", "should_trigger": false},
+  {"query": "审查这段代码有没有存储型 XSS 和路径遍历风险", "should_trigger": false},
+  {"query": "根据设计原型生成可运行的 Vue3 前端页面", "should_trigger": false}
+]
