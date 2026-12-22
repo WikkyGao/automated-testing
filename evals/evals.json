@@ -1,0 +1,23 @@
+{
+  "skill_name": "automated-testing",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "帮我为某需求补一条 Playwright 接口契约用例，校验未授权角色调用受保护接口被拒绝，并按项目规范归档输出物。",
+      "expected_output": "先读项目 AGENTS.md、目录说明、PRD、现行测试方案与自动化 README；给出 API-{编号} 编号、鉴权/拒绝判定（兼容 4xx/5xx 与 200+业务 code）、token 仅内存不落盘、只读默认与 ALLOW_MUTATION 门禁；用例写入模块化 xlsx 并保留历史版本，证据裁剪脱敏，不改动运行态产物。",
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "本轮测试因为缺测试账号和关键前置条件被阻塞，帮我整理一份测试报告并登记人工测试问题。",
+      "expected_output": "阻塞不计入通过、不判功能失败；报告归档到模块专属目录，含 ENV-xx/BLK-xxx/RISK-xxx 与证据链接；问题登记问题反馈表追加行，人名角色代称、下拉/日期/必填校验一致；相对链接不断链。",
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "现有 Playwright UI 用例偶发失败（flaky），帮我按项目规范定位并加固，同时说明 Vue3 组件层与 Java 后端层该如何分工补测。",
+      "expected_output": "用 trace/重复运行定位根因，优先修稳定选择器、web-first 断言与显式等待而非加重试；保持 workers=1、自造自清与 ALLOW_MUTATION 门禁；给出 Vitest 黑盒组件测试与 JUnit5/MockMvc/Testcontainers 分层建议；把结论同步到报告 RISK-xxx 与用例 xlsx，输出物归档路径符合项目规范。",
+      "files": []
+    }
+  ]
+}
